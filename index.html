@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paquetería Nacional Express</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f8f9fa;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background: linear-gradient(90deg, #004aad, #007bff);
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+      color: #ffdf5d;
+    }
+
+    .hero {
+      background: url('https://images.unsplash.com/photo-1599058917212-d750089bc07a?auto=format&fit=crop&w=1200&q=60') center/cover no-repeat;
+      height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+    }
+
+    .track-box {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      display: inline-block;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .track-box input {
+      padding: 10px;
+      width: 250px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    .track-box button {
+      padding: 10px 15px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .track-box button:hover {
+      background: #0056b3;
+    }
+
+    section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .services {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .card {
+      background: white;
+      width: 300px;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card h3 {
+      color: #004aad;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      background: #004aad;
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+      margin-top: 50px;
+    }
+
+    footer p {
+      margin-bottom: 10px;
+    }
+
+    .social a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .social a:hover {
+      color: #ffdf5d;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🚚 Paquetería Nacional Express</h1>
+    <nav>
+      <a href="#rastrear">Rastrear Guía</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <h2>¡Enviamos tus paquetes a todo el país!</h2>
+      <p>Rápido, seguro y confiable. Rastreá tu envío en tiempo real.</p>
+      <div class="track-box" id="rastrear">
+        <input type="text" id="guia" placeholder="Ingresa tu número de guía">
+        <button onclick="rastrearGuia()">Rastrear</button>
+      </div>
+      <p id="resultado" style="margin-top:15px; font-weight:500;"></p>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <h2>Nuestros Servicios</h2>
+    <div class="services">
+      <div class="card">
+        <h3>Envíos Nacionales</h3>
+        <p>Llegamos a cada rincón del país en tiempo récord, con seguimiento en línea.</p>
+      </div>
+      <div class="card">
+        <h3>Entrega Express</h3>
+        <p>Tu paquete llega el mismo día o al siguiente, con prioridad total.</p>
+      </div>
+      <div class="card">
+        <h3>Recolección a Domicilio</h3>
+        <p>No te muevas de casa: vamos por tu paquete y lo enviamos por ti.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contacto">
+    <p>📦 Paquetería Nacional Express © 2025</p>
+    <p>Contáctanos: <a href="mailto:info@paqueterianacional.com" style="color:#ffdf5d;">info@paqueterianacional.com</a></p>
+    <div class="social">
+      <a href="#">Facebook</a> |
+      <a href="#">Instagram</a> |
+      <a href="#">X / Twitter</a>
+    </div>
+  </footer>
+
+  <script>
+    function rastrearGuia() {
+      const guia = document.getElementById('guia').value.trim();
+      const resultado = document.getElementById('resultado');
+
+      if (!guia) {
+        resultado.textContent = "⚠️ Ingresa un número de guía válido.";
+        resultado.style.color = "yellow";
+        return;
+      }
+
+      // Simulación de rastreo
+      resultado.style.color = "white";
+      resultado.textContent = "🔍 Buscando información...";
+      setTimeout(() => {
+        resultado.textContent = `📦 Estado del envío ${guia}: En tránsito - Llegará mañana.`;
+        resultado.style.color = "#ffdf5d";
+      }, 2000);
+    }
+  </script>
+
+</body>
+</html>
